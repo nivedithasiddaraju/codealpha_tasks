@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Basic Calculator</title>
+    <style>
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        background: linear-gradient(160deg, #1e293b, #0f172a);
+        font-family: Inter, system-ui, Arial, sans-serif;
+        color: #fff;
+      }
+      .calculator {
+        background: #0f172a;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        padding: 20px;
+        max-width: 320px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .display {
+        background: #1e293b;
+        padding: 16px;
+        border-radius: 12px;
+        font-size: 28px;
+        text-align: right;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      button {
+        font-size: 20px;
+        padding: 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        background: #334155;
+        color: #fff;
+        transition: all 0.2s;
+      }
+      button:hover {
+        background: #475569;
+        transform: translateY(-2px);
+      }
+      button:active {
+        background: #64748b;
+        transform: translateY(0);
+      }
+      .span-two {
+        grid-column: span 2;
+      }
+      .op {
+        background: #7c3aed;
+      }
+      .op:hover {
+        background: #8b5cf6;
+      }
+      .eq {
+        background: #06b6d4;
+      }
+      .eq:hover {
+        background: #22d3ee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <div id="display" class="display">0</div>
+      <div class="buttons">
+        <button class="op" data-action="clear">C</button>
+        <button class="op" data-action="del">⌫</button>
+        <button class="op" data-value="/">÷</button>
+        <button class="op" data-value="*">×</button>
+
+        <button data-value="7">7</button>
+        <button data-value="8">8</button>
+        <button data-value="9">9</button>
+        <button class="op" data-value="-">−</button>
+
+        <button data-value="4">4</button>
+        <button data-value="5">5</button>
+        <button data-value="6">6</button>
+        <button class="op" data-value="+">+</button>
+
+        <button data-value="1">1</button>
+        <button data-value="2">2</button>
+        <button data-value="3">3</button>
+        <button class="eq" data-action="equals">=</button>
+
+        <button class="span-two" data-value="0">0</button>
+        <button data-value=".">.</button>
+      </div>
+    </div>
+
+    <script>
+      const display = document.getElementById("display");
+      let current = "";
+
+      function updateDisplay() {
+        display.textContent = current || "0";
+      }
+
+      function appendValue(val) {
+        current += val;
+        updateDisplay();
+      }
+
+      function clearDisplay() {
+        current = "";
+        updateDisplay();
+      }
+
+      function deleteLast() {
+        current = current.slice(0, -1);
+        updateDisplay();
+      }
+
+      function calculate() {
+        try {
+          // Prevent eval injection by replacing unsafe chars
+          if (/^[0-9+\-*/. ]+$/.test(current)) {
+            const result = Function("return " + current)();
+            current = result.toString();
+            updateDisplay();
+          }
+        } catch (err) {
+          current = "";
+          display.textContent = "Error";
+        }
+      }
+
+      document.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.value;
+          const action = btn.dataset.action;
+          if (val) {
+            appendValue(val);
+          } else if (action === "clear") {
+            clearDisplay();
+          } else if (action === "del") {
+            deleteLast();
+          } else if (action === "equals") {
+            calculate();
+          }
+        });
+      });
+
+      // Keyboard support (bonus)
+      window.addEventListener("keydown", (e) => {
+        if (
+          (e.key >= "0" && e.key <= "9") ||
+          ["+", "-", "*", "/", "."].includes(e.key)
+        ) {
+          appendValue(e.key);
+        } else if (e.key === "Enter") {
+          calculate();
+        } else if (e.key === "Backspace") {
+          deleteLast();
+        } else if (e.key === "Escape") {
+          clearDisplay();
+        }
+      });
+    </script>
+  </body>
+</html>

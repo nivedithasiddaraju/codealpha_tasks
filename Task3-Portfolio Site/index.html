@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Your Name — Portfolio</title>
+    <meta
+      name="description"
+      content="Personal portfolio showcasing projects, skills, and contact information"
+    />
+    <style>
+      :root {
+        --bg: #0b1220;
+        --card: #071226;
+        --accent: #7c3aed;
+        --muted: #9fb0c9;
+        --glass: rgba(255, 255, 255, 0.04);
+        --radius: 12px;
+        --gap: 18px;
+        font-family: Inter, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: linear-gradient(180deg, #071028 0%, #0b1220 100%);
+        color: #e6eef8;
+      }
+      a {
+        color: inherit;
+      }
+
+      /* Layout */
+      .container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        width: 54px;
+        height: 54px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #06b6d4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+      nav {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      nav a {
+        padding: 8px 12px;
+        border-radius: 8px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+      }
+      nav a:hover {
+        color: #fff;
+        background: var(--glass);
+      }
+      .cta {
+        background: linear-gradient(90deg, var(--accent), #06b6d4);
+        color: #021025;
+        padding: 8px 12px;
+        border-radius: 10px;
+      }
+
+      /* Hero */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 28px;
+        align-items: center;
+        margin-top: 28px;
+      }
+      .intro h1 {
+        font-size: 34px;
+        margin: 0 0 8px;
+      }
+      .intro p.lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .btn {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 0;
+        background: var(--glass);
+        cursor: pointer;
+        color: var(--muted);
+      }
+      .btn.primary {
+        background: linear-gradient(90deg, var(--accent), #06b6d4);
+        color: #021025;
+      }
+
+      .hero-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          transparent
+        );
+        padding: 16px;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(2, 6, 23, 0.6);
+      }
+      .avatar {
+        width: 100%;
+        height: 320px;
+        border-radius: 10px;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Sections */
+      section {
+        margin-top: 48px;
+      }
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .section-title h2 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .grid {
+        display: grid;
+        gap: var(--gap);
+      }
+
+      /* About + Skills */
+      .about {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 20px;
+      }
+      .skills {
+        background: var(--card);
+        padding: 16px;
+        border-radius: 12px;
+      }
+      .skill {
+        margin-bottom: 10px;
+      }
+      .skill .bar {
+        height: 10px;
+        background: var(--glass);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .skill .fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), #06b6d4);
+        width: 0;
+      }
+
+      /* Projects */
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .project {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          transparent
+        );
+        padding: 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.25s, box-shadow 0.25s;
+      }
+      .project:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(2, 6, 23, 0.6);
+      }
+      .proj-img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .tags {
+        display: flex;
+        gap: 8px;
+      }
+      .tag {
+        font-size: 12px;
+        padding: 6px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      /* Resume */
+      .resume-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          transparent
+        );
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      /* Contact */
+      .contact-form {
+        display: grid;
+        gap: 10px;
+      }
+      input,
+      textarea {
+        padding: 10px;
+        border-radius: 8px;
+        border: 0;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+      }
+      textarea {
+        min-height: 110px;
+      }
+
+      /* Footer */
+      footer {
+        margin: 40px 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Lightbox modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(1, 6, 12, 0.7);
+        z-index: 50;
+        padding: 20px;
+      }
+      .modal.open {
+        display: flex;
+      }
+      .modal-card {
+        max-width: 900px;
+        width: 100%;
+        background: var(--card);
+        padding: 18px;
+        border-radius: 12px;
+      }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr 300px;
+        }
+        .projects-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 720px) {
+        nav {
+          display: none;
+        }
+        .container {
+          padding: 14px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .about {
+          grid-template-columns: 1fr;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* small animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo">YN</div>
+          <div>
+            <div style="font-weight: 600">Your Name</div>
+            <div style="font-size: 12px; color: var(--muted)">
+              Frontend Engineer • Designer
+            </div>
+          </div>
+        </div>
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact">Contact</a>
+          <a class="cta" href="#contact">Hire Me</a>
+        </nav>
+      </header>
+
+      <main id="home">
+        <section class="hero">
+          <div class="intro reveal">
+            <h1>Hi, I'm <span style="color: var(--accent)">Your Name</span></h1>
+            <p class="lead">
+              I build usable, accessible web apps & delightful UIs. I’m
+              currently focused on React, accessibility, and design systems.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#projects">See Projects</a>
+              <a class="btn" href="#resume">Download Resume</a>
+            </div>
+          </div>
+          <aside class="hero-card reveal">
+            <img
+              class="avatar"
+              src="https://picsum.photos/seed/portfolio/800/600"
+              alt="Your avatar"
+            />
+          </aside>
+        </section>
+
+        <section id="about" class="reveal">
+          <div class="section-title"><h2>About</h2></div>
+          <div class="about">
+            <div>
+              <p>
+                I'm a passionate developer with a background in engineering and
+                design. I create performant, accessible web applications and
+                love collaborating with teams to ship delightful user
+                experiences.
+              </p>
+              <p style="color: var(--muted)">
+                Replace this paragraph with your real bio: education, what you
+                love building, and the types of roles you’re looking for.
+              </p>
+            </div>
+            <aside class="skills reveal">
+              <div class="skills-card skills">
+                <h3 style="margin-top: 0">Skills</h3>
+                <div class="skill">
+                  <div style="display: flex; justify-content: space-between">
+                    <span>JavaScript</span><span>90%</span>
+                  </div>
+                  <div class="bar">
+                    <div class="fill" style="width: 90%"></div>
+                  </div>
+                </div>
+                <div class="skill">
+                  <div style="display: flex; justify-content: space-between">
+                    <span>React</span><span>85%</span>
+                  </div>
+                  <div class="bar">
+                    <div class="fill" style="width: 85%"></div>
+                  </div>
+                </div>
+                <div class="skill">
+                  <div style="display: flex; justify-content: space-between">
+                    <span>CSS / Design</span><span>80%</span>
+                  </div>
+                  <div class="bar">
+                    <div class="fill" style="width: 80%"></div>
+                  </div>
+                </div>
+                <div class="skill">
+                  <div style="display: flex; justify-content: space-between">
+                    <span>Accessibility</span><span>75%</span>
+                  </div>
+                  <div class="bar">
+                    <div class="fill" style="width: 75%"></div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="projects" class="reveal">
+          <div class="section-title"><h2>Projects</h2></div>
+          <div
+            style="
+              display: flex;
+              gap: 12px;
+              align-items: center;
+              margin-bottom: 12px;
+            "
+          >
+            <div style="display: flex; gap: 8px">
+              <button class="btn" data-filter="*">All</button>
+              <button class="btn" data-filter="web">Web</button>
+              <button class="btn" data-filter="ui">UI</button>
+              <button class="btn" data-filter="tooling">Tooling</button>
+            </div>
+          </div>
+          <div class="grid projects-grid" id="projects-grid">
+            <!-- Project cards -->
+            <div
+              class="project"
+              data-category="web"
+              tabindex="0"
+              data-title="Project Alpha"
+              data-desc="A productivity app built with React."
+              data-img="https://picsum.photos/seed/p1/800/600"
+            >
+              <img
+                class="proj-img"
+                src="https://picsum.photos/seed/p1/800/600"
+                alt="Project Alpha"
+              />
+              <div style="margin-top: 8px; font-weight: 600">Project Alpha</div>
+              <div class="meta">
+                <div class="tags">
+                  <span class="tag">React</span
+                  ><span class="tag">Firebase</span>
+                </div>
+                <div style="color: var(--muted); font-size: 13px">2024</div>
+              </div>
+            </div>
+
+            <div
+              class="project"
+              data-category="ui"
+              tabindex="0"
+              data-title="Design System"
+              data-desc="A component library with tokens and docs."
+              data-img="https://picsum.photos/seed/p2/800/600"
+            >
+              <img
+                class="proj-img"
+                src="https://picsum.photos/seed/p2/800/600"
+                alt="Design System"
+              />
+              <div style="margin-top: 8px; font-weight: 600">Design System</div>
+              <div class="meta">
+                <div class="tags">
+                  <span class="tag">Figma</span
+                  ><span class="tag">Storybook</span>
+                </div>
+                <div style="color: var(--muted); font-size: 13px">2023</div>
+              </div>
+            </div>
+
+            <div
+              class="project"
+              data-category="tooling"
+              tabindex="0"
+              data-title="CLI Tool"
+              data-desc="A small CLI for automating builds."
+              data-img="https://picsum.photos/seed/p3/800/600"
+            >
+              <img
+                class="proj-img"
+                src="https://picsum.photos/seed/p3/800/600"
+                alt="CLI Tool"
+              />
+              <div style="margin-top: 8px; font-weight: 600">CLI Tool</div>
+              <div class="meta">
+                <div class="tags">
+                  <span class="tag">Node</span
+                  ><span class="tag">Open Source</span>
+                </div>
+                <div style="color: var(--muted); font-size: 13px">2022</div>
+              </div>
+            </div>
+
+            <div
+              class="project"
+              data-category="web"
+              tabindex="0"
+              data-title="E‑commerce"
+              data-desc="A store with accessible checkout."
+              data-img="https://picsum.photos/seed/p4/800/600"
+            >
+              <img
+                class="proj-img"
+                src="https://picsum.photos/seed/p4/800/600"
+                alt="E-commerce"
+              />
+              <div style="margin-top: 8px; font-weight: 600">E‑commerce</div>
+              <div class="meta">
+                <div class="tags">
+                  <span class="tag">Next.js</span
+                  ><span class="tag">Stripe</span>
+                </div>
+                <div style="color: var(--muted); font-size: 13px">2024</div>
+              </div>
+            </div>
+
+            <div
+              class="project"
+              data-category="ui"
+              tabindex="0"
+              data-title="Landing Page"
+              data-desc="A marketing landing page with animations."
+              data-img="https://picsum.photos/seed/p5/800/600"
+            >
+              <img
+                class="proj-img"
+                src="https://picsum.photos/seed/p5/800/600"
+                alt="Landing Page"
+              />
+              <div style="margin-top: 8px; font-weight: 600">Landing Page</div>
+              <div class="meta">
+                <div class="tags">
+                  <span class="tag">HTML</span><span class="tag">CSS</span>
+                </div>
+                <div style="color: var(--muted); font-size: 13px">2021</div>
+              </div>
+            </div>
+
+            <div
+              class="project"
+              data-category="tooling"
+              tabindex="0"
+              data-title="Analytics Dashboard"
+              data-desc="Visualized KPIs and charts."
+              data-img="https://picsum.photos/seed/p6/800/600"
+            >
+              <img
+                class="proj-img"
+                src="https://picsum.photos/seed/p6/800/600"
+                alt="Analytics"
+              />
+              <div style="margin-top: 8px; font-weight: 600">
+                Analytics Dashboard
+              </div>
+              <div class="meta">
+                <div class="tags">
+                  <span class="tag">D3</span><span class="tag">React</span>
+                </div>
+                <div style="color: var(--muted); font-size: 13px">2023</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="resume" class="reveal">
+          <div class="section-title"><h2>Resume</h2></div>
+          <div class="resume-card">
+            <p style="margin-top: 0">
+              Download my resume and take a look at my experience, education,
+              and selected projects.
+            </p>
+            <div style="display: flex; gap: 10px">
+              <a class="btn" href="#" download id="resume-link">Download PDF</a>
+              <a class="btn" href="#contact">Contact Me</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" class="reveal">
+          <div class="section-title"><h2>Contact</h2></div>
+          <div
+            style="display: grid; grid-template-columns: 1fr 320px; gap: 20px"
+          >
+            <form
+              class="contact-form"
+              onsubmit="return false;"
+              id="contact-form"
+            >
+              <input type="text" id="name" placeholder="Your name" required />
+              <input
+                type="email"
+                id="email"
+                placeholder="Your email"
+                required
+              />
+              <input type="text" id="subject" placeholder="Subject" />
+              <textarea
+                id="message"
+                placeholder="Your message"
+                required
+              ></textarea>
+              <div style="display: flex; gap: 8px">
+                <button class="btn primary" id="send-btn">Send Message</button
+                ><button class="btn" id="mailto-btn">Open Email</button>
+              </div>
+              <div
+                id="form-status"
+                style="color: var(--muted); font-size: 13px"
+              ></div>
+            </form>
+
+            <aside
+              style="
+                background: var(--card);
+                padding: 12px;
+                border-radius: 10px;
+              "
+            >
+              <h4 style="margin: 0 0 8px">Contact Info</h4>
+              <p style="margin: 0; color: var(--muted)">
+                City, Country<br />you@example.com<br />+91 99999 99999
+              </p>
+              <div style="margin-top: 12px">
+                <a class="btn" href="#">LinkedIn</a>
+                <a class="btn" href="#">GitHub</a>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        © <span id="year"></span> Your Name — Built with HTML, CSS & vanilla JS
+      </footer>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+        >
+          <h3 id="modal-title">Project</h3>
+          <button id="modal-close" class="btn">Close</button>
+        </div>
+        <img
+          id="modal-img"
+          src=""
+          alt=""
+          style="
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+          "
+        />
+        <p id="modal-desc" style="color: var(--muted)"></p>
+        <div style="display: flex; gap: 8px; margin-top: 12px">
+          <a class="btn" href="#">View Live</a
+          ><a class="btn" href="#">Source</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Smooth scroll for internal links
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const href = a.getAttribute("href");
+          if (href === "#") return;
+          e.preventDefault();
+          document
+            .querySelector(href)
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // Reveal on scroll
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // Projects modal + filter
+      const projects = Array.from(document.querySelectorAll(".project"));
+      const modal = document.getElementById("modal");
+      const modalImg = document.getElementById("modal-img");
+      const modalTitle = document.getElementById("modal-title");
+      const modalDesc = document.getElementById("modal-desc");
+      const modalClose = document.getElementById("modal-close");
+
+      projects.forEach((p) => {
+        p.addEventListener("click", () => {
+          modalImg.src = p.dataset.img;
+          modalTitle.textContent = p.dataset.title;
+          modalDesc.textContent = p.dataset.desc;
+          modal.classList.add("open");
+          modal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+        });
+        p.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") p.click();
+        });
+      });
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      // Project filtering
+      document.querySelectorAll("button[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.filter;
+          document
+            .querySelectorAll("button[data-filter]")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          projects.forEach((p) => {
+            p.style.display =
+              cat === "*" || p.dataset.category === cat ? "" : "none";
+          });
+        });
+      });
+
+      // Contact form: simple mailto fallback
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("form-status");
+      const sendBtn = document.getElementById("send-btn");
+      const mailtoBtn = document.getElementById("mailto-btn");
+
+      sendBtn.addEventListener("click", () => {
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subj = document.getElementById("subject").value.trim();
+        const msg = document.getElementById("message").value.trim();
+        if (!name || !email || !msg) {
+          status.textContent = "Please complete required fields.";
+          return;
+        }
+        // For a real site, send via server or service (Formspree, Netlify Forms, etc.)
+        status.textContent =
+          "Message ready — use your email client or configure a form backend.";
+      });
+
+      mailtoBtn.addEventListener("click", () => {
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subj = encodeURIComponent(
+          document.getElementById("subject").value.trim() || "Hello"
+        );
+        const msg = encodeURIComponent(
+          (document.getElementById("message").value.trim() || "") +
+            "\n\n-- " +
+            name +
+            " (" +
+            email +
+            ")"
+        );
+        window.location.href = `mailto:you@example.com?subject=${subj}&body=${msg}`;
+      });
+
+      // Resume link: replace href to actual file
+      document.getElementById("resume-link").href = "resume.pdf"; // <-- place your resume.pdf next to this HTML
+
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Accessibility: close modal with Escape
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+    </script>
+  </body>
+</html>

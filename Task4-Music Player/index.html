@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Music Player</title>
+    <style>
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        background: linear-gradient(135deg, #1e3a8a, #0f172a);
+        font-family: Inter, system-ui, Arial, sans-serif;
+        color: #fff;
+      }
+      .player {
+        background: #0f172a;
+        border-radius: 18px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        padding: 24px;
+        max-width: 380px;
+        width: 100%;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      img.cover {
+        width: 100%;
+        max-height: 200px;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      }
+      .info h2 {
+        margin: 8px 0 0;
+        font-size: 20px;
+      }
+      .info p {
+        margin: 4px 0 0;
+        color: #9ca3af;
+        font-size: 14px;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+      }
+      button {
+        background: #1e293b;
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      button:hover {
+        background: #374151;
+        transform: translateY(-2px);
+      }
+      button:active {
+        background: #4b5563;
+        transform: translateY(0);
+      }
+      .progress-container {
+        background: #1e293b;
+        height: 8px;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+        position: relative;
+      }
+      .progress {
+        background: #06b6d4;
+        height: 100%;
+        width: 0%;
+        border-radius: 5px;
+      }
+      .time {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #9ca3af;
+      }
+      .volume {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+      }
+      input[type="range"] {
+        width: 100px;
+      }
+      .playlist {
+        margin-top: 8px;
+        text-align: left;
+        max-height: 140px;
+        overflow-y: auto;
+      }
+      .playlist-item {
+        padding: 6px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .playlist-item:hover {
+        background: #1e293b;
+      }
+      .playlist-item.active {
+        background: #06b6d4;
+        color: #021025;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="player">
+      <img id="cover" class="cover" src="" alt="Album cover" />
+      <div class="info">
+        <h2 id="title">Song Title</h2>
+        <p id="artist">Artist</p>
+      </div>
+      <div class="controls">
+        <button id="prev">⏮</button>
+        <button id="play">▶</button>
+        <button id="next">⏭</button>
+      </div>
+      <div class="progress-container" id="progress-container">
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="time">
+        <span id="current-time">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+      <div class="volume">
+        Volume:
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="1" />
+      </div>
+      <div class="playlist" id="playlist"></div>
+      <audio id="audio"></audio>
+    </div>
+
+    <script>
+      const songs = [
+        {
+          title: "Acoustic Breeze",
+          artist: "Benjamin Tissot",
+          src: "https://www.bensound.com/bensound-music/bensound-acousticbreeze.mp3",
+          cover: "https://www.bensound.com/bensound-img/acousticbreeze.jpg",
+        },
+        {
+          title: "Creative Minds",
+          artist: "Benjamin Tissot",
+          src: "https://www.bensound.com/bensound-music/bensound-creativeminds.mp3",
+          cover: "https://www.bensound.com/bensound-img/creativeminds.jpg",
+        },
+        {
+          title: "Sunny",
+          artist: "Benjamin Tissot",
+          src: "https://www.bensound.com/bensound-music/bensound-sunny.mp3",
+          cover: "https://www.bensound.com/bensound-img/sunny.jpg",
+        },
+      ];
+
+      const audio = document.getElementById("audio");
+      const cover = document.getElementById("cover");
+      const title = document.getElementById("title");
+      const artist = document.getElementById("artist");
+      const playBtn = document.getElementById("play");
+      const prevBtn = document.getElementById("prev");
+      const nextBtn = document.getElementById("next");
+      const progressContainer = document.getElementById("progress-container");
+      const progress = document.getElementById("progress");
+      const currentTimeEl = document.getElementById("current-time");
+      const durationEl = document.getElementById("duration");
+      const volumeSlider = document.getElementById("volume");
+      const playlistEl = document.getElementById("playlist");
+
+      let songIndex = 0;
+      let isPlaying = false;
+
+      function loadSong(song) {
+        title.textContent = song.title;
+        artist.textContent = song.artist;
+        cover.src = song.cover;
+        audio.src = song.src;
+        document.querySelectorAll(".playlist-item").forEach((el, i) => {
+          el.classList.toggle("active", i === songIndex);
+        });
+      }
+
+      function playSong() {
+        audio.play();
+        isPlaying = true;
+        playBtn.textContent = "⏸";
+      }
+      function pauseSong() {
+        audio.pause();
+        isPlaying = false;
+        playBtn.textContent = "▶";
+      }
+
+      playBtn.addEventListener("click", () => {
+        isPlaying ? pauseSong() : playSong();
+      });
+      prevBtn.addEventListener("click", () => {
+        songIndex = (songIndex - 1 + songs.length) % songs.length;
+        loadSong(songs[songIndex]);
+        playSong();
+      });
+      nextBtn.addEventListener("click", () => {
+        songIndex = (songIndex + 1) % songs.length;
+        loadSong(songs[songIndex]);
+        playSong();
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        if (audio.duration) {
+          const percent = (audio.currentTime / audio.duration) * 100;
+          progress.style.width = percent + "%";
+          const formatTime = (t) =>
+            `${Math.floor(t / 60)}:${("0" + Math.floor(t % 60)).slice(-2)}`;
+          currentTimeEl.textContent = formatTime(audio.currentTime);
+          durationEl.textContent = formatTime(audio.duration);
+        }
+      });
+
+      progressContainer.addEventListener("click", (e) => {
+        const width = progressContainer.clientWidth;
+        const clickX = e.offsetX;
+        audio.currentTime = (clickX / width) * audio.duration;
+      });
+
+      volumeSlider.addEventListener("input", () => {
+        audio.volume = volumeSlider.value;
+      });
+
+      audio.addEventListener("ended", () => {
+        nextBtn.click();
+      });
+
+      songs.forEach((song, i) => {
+        const div = document.createElement("div");
+        div.className = "playlist-item";
+        div.textContent = `${song.title} - ${song.artist}`;
+        div.addEventListener("click", () => {
+          songIndex = i;
+          loadSong(songs[songIndex]);
+          playSong();
+        });
+        playlistEl.appendChild(div);
+      });
+
+      loadSong(songs[songIndex]);
+    </script>
+  </body>
+</html>
